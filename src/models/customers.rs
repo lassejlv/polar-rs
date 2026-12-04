@@ -1234,22 +1234,22 @@ pub struct CustomerUpdate {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
     /// The email address of the customer. This must be unique within the organization.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub email: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub billing_address: Option<AddressInput>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub tax_id: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub locale: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub email: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub name: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub billing_address: Patch<AddressInput>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub tax_id: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub locale: Patch<String>,
     /// The ID of the customer in your system. This must be unique within the organization. Once set, it can't be updated.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub external_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub external_id: Patch<String>,
     /// The customer type. Can only be upgraded from 'individual' to 'team', never downgraded.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub r#type: Option<CustomerType>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub r#type: Patch<CustomerType>,
 }
 
 /// CustomerUpdateExternalID
@@ -1269,16 +1269,16 @@ pub struct CustomerUpdateExternalID {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
     /// The email address of the customer. This must be unique within the organization.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub email: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub billing_address: Option<AddressInput>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub tax_id: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub locale: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub email: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub name: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub billing_address: Patch<AddressInput>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub tax_id: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub locale: Patch<String>,
 }
 
 // Query parameters ---------------------------------------------------------------

@@ -97,4 +97,4 @@ pub use metering::{
 };
 pub use pagination::{CursorListResource, CursorPagination, ListResource, Pagination};
 pub use request::{Paginator, Request};
-pub use types::{Metadata, MetadataQuery, MetadataValue, OneOrMany};
+pub use types::{Metadata, MetadataQuery, MetadataValue, OneOrMany, Patch};

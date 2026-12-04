@@ -1,0 +1,70 @@
+name: Update API spec
+
+# Every Monday, download Polar's OpenAPI spec, regenerate the SDK and open a pull request
+# when anything changed.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Download the spec
+        run: curl -sSfL https://api.polar.sh/openapi.json -o codegen/openapi.json
+
+      - name: Regenerate
+        id: generate
+        run: |
+          {
+            echo "log<<EOF"
+            python3 codegen/generate.py
+            python3 codegen/fixtures.py
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+          cargo fmt
+          echo "version=$(python3 -c 'import json; print(json.load(open("codegen/openapi.json"))["info"]["version"])')" >> "$GITHUB_OUTPUT"
+
+      - name: Test
+        id: test
+        continue-on-error: true
+        run: |
+          cargo clippy --all-targets --all-features -- -D warnings
+          cargo test --all-features
+
+      - name: Open a pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: update-api-spec
+          delete-branch: true
+          commit-message: Update to the latest Polar API spec (${{ steps.generate.outputs.version }})
+          title: Update to the latest Polar API spec (${{ steps.generate.outputs.version }})
+          body: |
+            Regenerated from https://api.polar.sh/openapi.json.
+
+            Tests: **${{ steps.test.outcome == 'success' && 'passing' || 'failing, see the workflow run' }}**
+
+            Generator output:
+
+            ```text
+            ${{ steps.generate.outputs.log }}
+            ```
+
+            If the output names new resources, add them to `Polar` in `src/client.rs`.

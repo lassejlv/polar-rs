@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Rust SDK for the Polar API, with the same shape as the official TypeScript SDK"
+license = "MIT"
 repository = "https://github.com/lassejlv/polar-rs"
 publish = false
 readme = "README.md"
@@ -11,7 +12,15 @@ keywords = ["polar", "payments", "billing", "sdk", "api"]
 categories = ["api-bindings", "web-programming::http-client"]
 exclude = ["codegen/openapi.json", "tests/fixtures/"]
 
+[features]
+## Use `polar::webhooks::Webhooks` as an axum handler.
+axum = ["dep:axum"]
+
+[package.metadata.docs.rs]
+all-features = true
+
 [dependencies]
+axum = { version = "0.8", optional = true, default-features = false }
 base64 = "0.23"
 chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
 futures-core = "0.3"
@@ -29,5 +38,7 @@ tokio = { version = "1", features = ["sync", "time", "rt", "macros"] }
 uuid = { version = "1", features = ["v4"] }
 
 [dev-dependencies]
+axum = "0.8"
+tower = { version = "0.5", features = ["util"] }
 tokio = { version = "1", features = ["full"] }
 wiremock = "0.6"

@@ -588,11 +588,11 @@ impl std::fmt::Display for CheckoutLinkSortProperty {
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct CheckoutLinkUpdate {
     /// The interval unit for the trial period.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub trial_interval: Option<TrialInterval>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub trial_interval: Patch<TrialInterval>,
     /// The number of interval units for the trial period.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub trial_interval_count: Option<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub trial_interval_count: Patch<i64>,
     /// Key-value object allowing you to store additional information.
     ///
     /// The key must be a string with a maximum length of **40 characters**.
@@ -607,31 +607,31 @@ pub struct CheckoutLinkUpdate {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
     /// List of products that will be available to select at checkout.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub products: Option<Vec<String>>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub label: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub products: Patch<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub label: Patch<String>,
     /// Whether to allow the customer to apply discount codes. If you apply a discount through `discount_id`, it'll still be applied, but the customer won't be able to change it.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub allow_discount_codes: Option<bool>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub allow_discount_codes: Patch<bool>,
     /// Whether to require the customer to fill their full billing address, instead of just the country. Customers in the US will always be required to fill their full address, regardless of this setting.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub require_billing_address: Option<bool>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub require_billing_address: Patch<bool>,
     /// ID of the discount to apply to the checkout. If the discount is not applicable anymore when opening the checkout link, it'll be ignored.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub discount_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub discount_id: Patch<String>,
     /// Preconfigured number of seats for seat-based pricing. When set, checkout sessions created from this link are locked to this number of seats and the customer won't be able to change it. All products on the link must use seat-based pricing and allow this number of seats. If the products no longer accommodate this value when the link is opened, it'll be ignored.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub seats: Option<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub seats: Patch<i64>,
     /// Preconfigured number of units for unit-based pricing. When set, checkout sessions created from this link are locked to this number of units and the customer won't be able to change it. All products on the link must use unit-based pricing and allow this number of units. If the products no longer accommodate this value when the link is opened, it'll be ignored.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub units: Option<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub units: Patch<i64>,
     /// URL where the customer will be redirected after a successful payment.You can add the `checkout_id={CHECKOUT_ID}` query parameter to retrieve the checkout session id.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub success_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub success_url: Patch<String>,
     /// When set, a back button will be shown in the checkout to return to this URL.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub return_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub return_url: Patch<String>,
 }
 
 // Query parameters ---------------------------------------------------------------

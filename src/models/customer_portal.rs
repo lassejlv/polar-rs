@@ -1326,11 +1326,11 @@ pub struct CustomerOrderSubscription {
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct CustomerOrderUpdate {
     /// The name of the customer that should appear on the invoice.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub billing_name: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub billing_name: Patch<String>,
     /// The address of the customer that should appear on the invoice. Address fields used for tax calculation can only be updated on draft orders.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub billing_address: Option<AddressInput>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub billing_address: Patch<AddressInput>,
 }
 
 /// CustomerOrganization
@@ -1670,14 +1670,14 @@ pub struct CustomerPortalCustomerSettings {
 /// CustomerPortalCustomerUpdate
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct CustomerPortalCustomerUpdate {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub billing_name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub billing_address: Option<AddressInput>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub tax_id: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub default_payment_method_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub billing_name: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub billing_address: Patch<AddressInput>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub tax_id: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub default_payment_method_id: Patch<String>,
 }
 
 /// A member of the customer's team as seen in the customer portal.
@@ -1716,11 +1716,11 @@ pub struct CustomerPortalMemberCreate {
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct CustomerPortalMemberUpdate {
     /// The new name for the member.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub name: Patch<String>,
     /// The new role for the member.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub role: Option<MemberRole>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub role: Patch<MemberRole>,
 }
 
 /// CustomerPortalOAuthAccount
@@ -1893,8 +1893,8 @@ pub struct CustomerSubscriptionCancel {
     /// Cancel an active subscription once the current period ends.
     ///
     /// Or uncancel a subscription currently set to be revoked at period end.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub cancel_at_period_end: Option<bool>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub cancel_at_period_end: Patch<bool>,
     /// Customers reason for cancellation.
     ///
     /// * `too_expensive`: Too expensive for the customer.
@@ -1905,11 +1905,11 @@ pub struct CustomerSubscriptionCancel {
     /// * `low_quality`: Customer is unhappy with the quality.
     /// * `too_complex`: Customer considers the service too complicated.
     /// * `other`: Other reason(s).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub cancellation_reason: Option<CustomerCancellationReason>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub cancellation_reason: Patch<CustomerCancellationReason>,
     /// Customer feedback and why they decided to cancel.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub cancellation_comment: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub cancellation_comment: Patch<String>,
 }
 
 /// CustomerSubscriptionMeter
@@ -1956,8 +1956,8 @@ pub struct CustomerSubscriptionPause {
     /// period end.
     pub pause_at_period_end: bool,
     /// Date at which the paused subscription should automatically resume. If not set, it stays paused until resumed. Must be after the current period end.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub resumes_at: Option<DateTime<Utc>>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub resumes_at: Patch<DateTime<Utc>>,
 }
 
 /// CustomerSubscriptionProduct

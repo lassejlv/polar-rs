@@ -628,21 +628,21 @@ impl std::fmt::Display for WebhookEndpointCreateFormat {
 /// Schema to update a webhook endpoint.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct WebhookEndpointUpdate {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub url: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub url: Patch<String>,
     /// An optional name for the webhook endpoint. Set to `null` to clear it.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub name: Patch<String>,
     /// The API version that'll be used in event payloads.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub api_version: Option<WebhookEndpointCreateApiVersion>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub format: Option<WebhookEndpointCreateFormat>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub events: Option<Vec<WebhookEventType>>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub api_version: Patch<WebhookEndpointCreateApiVersion>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub format: Patch<WebhookEndpointCreateFormat>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub events: Patch<Vec<WebhookEventType>>,
     /// Whether the webhook endpoint is enabled.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub enabled: Option<bool>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub enabled: Patch<bool>,
 }
 
 /// A webhook event.

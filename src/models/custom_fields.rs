@@ -931,22 +931,22 @@ impl CustomFieldUpdate {
             Self::Select(v) => v.metadata.as_ref(),
         }
     }
-    pub fn name(&self) -> Option<&str> {
+    pub fn name(&self) -> &Patch<String> {
         match self {
-            Self::Text(v) => v.name.as_deref(),
-            Self::Number(v) => v.name.as_deref(),
-            Self::Date(v) => v.name.as_deref(),
-            Self::Checkbox(v) => v.name.as_deref(),
-            Self::Select(v) => v.name.as_deref(),
+            Self::Text(v) => &v.name,
+            Self::Number(v) => &v.name,
+            Self::Date(v) => &v.name,
+            Self::Checkbox(v) => &v.name,
+            Self::Select(v) => &v.name,
         }
     }
-    pub fn slug(&self) -> Option<&str> {
+    pub fn slug(&self) -> &Patch<String> {
         match self {
-            Self::Text(v) => v.slug.as_deref(),
-            Self::Number(v) => v.slug.as_deref(),
-            Self::Date(v) => v.slug.as_deref(),
-            Self::Checkbox(v) => v.slug.as_deref(),
-            Self::Select(v) => v.slug.as_deref(),
+            Self::Text(v) => &v.slug,
+            Self::Number(v) => &v.slug,
+            Self::Date(v) => &v.slug,
+            Self::Checkbox(v) => &v.slug,
+            Self::Select(v) => &v.slug,
         }
     }
 }
@@ -967,12 +967,12 @@ pub struct CustomFieldUpdateCheckbox {
     /// You can store up to **50 key-value pairs**.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub slug: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub properties: Option<CustomFieldCheckboxProperties>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub name: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub slug: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub properties: Patch<CustomFieldCheckboxProperties>,
 }
 
 impl Serialize for CustomFieldUpdateCheckbox {
@@ -983,14 +983,14 @@ impl Serialize for CustomFieldUpdateCheckbox {
         if let Some(value) = &self.metadata {
             map.serialize_entry("metadata", value)?;
         }
-        if let Some(value) = &self.name {
-            map.serialize_entry("name", value)?;
+        if !self.name.is_unset() {
+            map.serialize_entry("name", &self.name)?;
         }
-        if let Some(value) = &self.slug {
-            map.serialize_entry("slug", value)?;
+        if !self.slug.is_unset() {
+            map.serialize_entry("slug", &self.slug)?;
         }
-        if let Some(value) = &self.properties {
-            map.serialize_entry("properties", value)?;
+        if !self.properties.is_unset() {
+            map.serialize_entry("properties", &self.properties)?;
         }
         map.end()
     }
@@ -1012,12 +1012,12 @@ pub struct CustomFieldUpdateDate {
     /// You can store up to **50 key-value pairs**.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub slug: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub properties: Option<CustomFieldDateProperties>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub name: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub slug: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub properties: Patch<CustomFieldDateProperties>,
 }
 
 impl Serialize for CustomFieldUpdateDate {
@@ -1028,14 +1028,14 @@ impl Serialize for CustomFieldUpdateDate {
         if let Some(value) = &self.metadata {
             map.serialize_entry("metadata", value)?;
         }
-        if let Some(value) = &self.name {
-            map.serialize_entry("name", value)?;
+        if !self.name.is_unset() {
+            map.serialize_entry("name", &self.name)?;
         }
-        if let Some(value) = &self.slug {
-            map.serialize_entry("slug", value)?;
+        if !self.slug.is_unset() {
+            map.serialize_entry("slug", &self.slug)?;
         }
-        if let Some(value) = &self.properties {
-            map.serialize_entry("properties", value)?;
+        if !self.properties.is_unset() {
+            map.serialize_entry("properties", &self.properties)?;
         }
         map.end()
     }
@@ -1057,12 +1057,12 @@ pub struct CustomFieldUpdateNumber {
     /// You can store up to **50 key-value pairs**.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub slug: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub properties: Option<CustomFieldNumberProperties>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub name: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub slug: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub properties: Patch<CustomFieldNumberProperties>,
 }
 
 impl Serialize for CustomFieldUpdateNumber {
@@ -1073,14 +1073,14 @@ impl Serialize for CustomFieldUpdateNumber {
         if let Some(value) = &self.metadata {
             map.serialize_entry("metadata", value)?;
         }
-        if let Some(value) = &self.name {
-            map.serialize_entry("name", value)?;
+        if !self.name.is_unset() {
+            map.serialize_entry("name", &self.name)?;
         }
-        if let Some(value) = &self.slug {
-            map.serialize_entry("slug", value)?;
+        if !self.slug.is_unset() {
+            map.serialize_entry("slug", &self.slug)?;
         }
-        if let Some(value) = &self.properties {
-            map.serialize_entry("properties", value)?;
+        if !self.properties.is_unset() {
+            map.serialize_entry("properties", &self.properties)?;
         }
         map.end()
     }
@@ -1102,12 +1102,12 @@ pub struct CustomFieldUpdateSelect {
     /// You can store up to **50 key-value pairs**.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub slug: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub properties: Option<CustomFieldSelectProperties>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub name: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub slug: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub properties: Patch<CustomFieldSelectProperties>,
 }
 
 impl Serialize for CustomFieldUpdateSelect {
@@ -1118,14 +1118,14 @@ impl Serialize for CustomFieldUpdateSelect {
         if let Some(value) = &self.metadata {
             map.serialize_entry("metadata", value)?;
         }
-        if let Some(value) = &self.name {
-            map.serialize_entry("name", value)?;
+        if !self.name.is_unset() {
+            map.serialize_entry("name", &self.name)?;
         }
-        if let Some(value) = &self.slug {
-            map.serialize_entry("slug", value)?;
+        if !self.slug.is_unset() {
+            map.serialize_entry("slug", &self.slug)?;
         }
-        if let Some(value) = &self.properties {
-            map.serialize_entry("properties", value)?;
+        if !self.properties.is_unset() {
+            map.serialize_entry("properties", &self.properties)?;
         }
         map.end()
     }
@@ -1147,12 +1147,12 @@ pub struct CustomFieldUpdateText {
     /// You can store up to **50 key-value pairs**.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub slug: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub properties: Option<CustomFieldTextProperties>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub name: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub slug: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub properties: Patch<CustomFieldTextProperties>,
 }
 
 impl Serialize for CustomFieldUpdateText {
@@ -1163,14 +1163,14 @@ impl Serialize for CustomFieldUpdateText {
         if let Some(value) = &self.metadata {
             map.serialize_entry("metadata", value)?;
         }
-        if let Some(value) = &self.name {
-            map.serialize_entry("name", value)?;
+        if !self.name.is_unset() {
+            map.serialize_entry("name", &self.name)?;
         }
-        if let Some(value) = &self.slug {
-            map.serialize_entry("slug", value)?;
+        if !self.slug.is_unset() {
+            map.serialize_entry("slug", &self.slug)?;
         }
-        if let Some(value) = &self.properties {
-            map.serialize_entry("properties", value)?;
+        if !self.properties.is_unset() {
+            map.serialize_entry("properties", &self.properties)?;
         }
         map.end()
     }

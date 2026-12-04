@@ -31,8 +31,8 @@ pub struct EventTypeUpdate {
     /// The label for the event type.
     pub label: String,
     /// Property path to extract a dynamic label from event metadata (e.g., 'subject' or 'metadata.subject'). Set to `null` to clear it.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub label_property_selector: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub label_property_selector: Patch<String>,
 }
 
 /// EventTypeWithStats

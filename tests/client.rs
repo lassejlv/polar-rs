@@ -393,3 +393,31 @@ fn defaults_match_the_typescript_sdk() {
         .contains("secret")
     );
 }
+
+#[tokio::test]
+async fn patch_fields_can_be_left_out_cleared_or_set() {
+    let server = MockServer::start().await;
+    Mock::given(method("PATCH"))
+        .and(path("/v1/checkouts/co_1"))
+        .and(wiremock::matchers::body_json(
+            json!({"customer_name": "Ada", "discount_id": null}),
+        ))
+        .respond_with(ResponseTemplate::new(200).set_body_json(sample("Checkout")))
+        .expect(1)
+        .mount(&server)
+        .await;
+
+    let polar = polar(&server, PolarOptions::default());
+    polar
+        .checkouts
+        .update(
+            "co_1",
+            CheckoutUpdate {
+                customer_name: "Ada".into(),
+                discount_id: polar::Patch::Null,
+                ..Default::default()
+            },
+        )
+        .await
+        .unwrap();
+}

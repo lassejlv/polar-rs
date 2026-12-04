@@ -1026,39 +1026,39 @@ pub struct DiscountUpdate {
     /// You can store up to **50 key-value pairs**.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub name: Patch<String>,
     /// Code customers can use to apply the discount during checkout. Must be between 3 and 256 characters long and contain only alphanumeric characters.If not provided, the discount can only be applied via the API.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub code: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub code: Patch<String>,
     /// Optional timestamp after which the discount is redeemable.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub starts_at: Option<DateTime<Utc>>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub starts_at: Patch<DateTime<Utc>>,
     /// Optional timestamp after which the discount is no longer redeemable.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub ends_at: Option<DateTime<Utc>>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub ends_at: Patch<DateTime<Utc>>,
     /// Optional maximum number of times the discount can be redeemed.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub max_redemptions: Option<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub max_redemptions: Patch<i64>,
     /// Optional maximum number of times the discount can be redeemed by a single customer.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub max_redemptions_per_customer: Option<i64>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub duration: Option<DiscountDuration>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub duration_in_months: Option<i64>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub r#type: Option<DiscountType>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub amounts: Option<BTreeMap<String, i64>>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub basis_points: Option<i64>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub products: Option<Vec<String>>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub amount: Option<i64>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub currency: Option<PresentmentCurrency>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub max_redemptions_per_customer: Patch<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub duration: Patch<DiscountDuration>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub duration_in_months: Patch<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub r#type: Patch<DiscountType>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub amounts: Patch<BTreeMap<String, i64>>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub basis_points: Patch<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub products: Patch<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub amount: Patch<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub currency: Patch<PresentmentCurrency>,
 }
 
 // Query parameters ---------------------------------------------------------------

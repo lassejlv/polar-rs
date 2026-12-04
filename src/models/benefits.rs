@@ -640,13 +640,13 @@ pub struct BenefitCustomUpdate {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
     /// The description of the benefit. Will be displayed on products having this benefit.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub description: Patch<String>,
     /// The visibility of the benefit in the customer portal.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub visibility: Option<BenefitVisibility>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub properties: Option<BenefitCustomProperties>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub visibility: Patch<BenefitVisibility>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub properties: Patch<BenefitCustomProperties>,
 }
 
 impl Serialize for BenefitCustomUpdate {
@@ -657,14 +657,14 @@ impl Serialize for BenefitCustomUpdate {
         if let Some(value) = &self.metadata {
             map.serialize_entry("metadata", value)?;
         }
-        if let Some(value) = &self.description {
-            map.serialize_entry("description", value)?;
+        if !self.description.is_unset() {
+            map.serialize_entry("description", &self.description)?;
         }
-        if let Some(value) = &self.visibility {
-            map.serialize_entry("visibility", value)?;
+        if !self.visibility.is_unset() {
+            map.serialize_entry("visibility", &self.visibility)?;
         }
-        if let Some(value) = &self.properties {
-            map.serialize_entry("properties", value)?;
+        if !self.properties.is_unset() {
+            map.serialize_entry("properties", &self.properties)?;
         }
         map.end()
     }
@@ -895,10 +895,10 @@ pub struct BenefitDiscordUpdate {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
     /// The description of the benefit. Will be displayed on products having this benefit.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub properties: Option<BenefitDiscordCreateProperties>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub description: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub properties: Patch<BenefitDiscordCreateProperties>,
 }
 
 impl Serialize for BenefitDiscordUpdate {
@@ -909,11 +909,11 @@ impl Serialize for BenefitDiscordUpdate {
         if let Some(value) = &self.metadata {
             map.serialize_entry("metadata", value)?;
         }
-        if let Some(value) = &self.description {
-            map.serialize_entry("description", value)?;
+        if !self.description.is_unset() {
+            map.serialize_entry("description", &self.description)?;
         }
-        if let Some(value) = &self.properties {
-            map.serialize_entry("properties", value)?;
+        if !self.properties.is_unset() {
+            map.serialize_entry("properties", &self.properties)?;
         }
         map.end()
     }
@@ -1194,10 +1194,10 @@ pub struct BenefitDownloadablesUpdate {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
     /// The description of the benefit. Will be displayed on products having this benefit.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub properties: Option<BenefitDownloadablesCreateProperties>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub description: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub properties: Patch<BenefitDownloadablesCreateProperties>,
 }
 
 impl Serialize for BenefitDownloadablesUpdate {
@@ -1208,11 +1208,11 @@ impl Serialize for BenefitDownloadablesUpdate {
         if let Some(value) = &self.metadata {
             map.serialize_entry("metadata", value)?;
         }
-        if let Some(value) = &self.description {
-            map.serialize_entry("description", value)?;
+        if !self.description.is_unset() {
+            map.serialize_entry("description", &self.description)?;
         }
-        if let Some(value) = &self.properties {
-            map.serialize_entry("properties", value)?;
+        if !self.properties.is_unset() {
+            map.serialize_entry("properties", &self.properties)?;
         }
         map.end()
     }
@@ -1427,13 +1427,13 @@ pub struct BenefitFeatureFlagUpdate {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
     /// The description of the benefit. Will be displayed on products having this benefit.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub description: Patch<String>,
     /// The visibility of the benefit in the customer portal.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub visibility: Option<BenefitVisibility>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub properties: Option<BenefitFeatureFlagProperties>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub visibility: Patch<BenefitVisibility>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub properties: Patch<BenefitFeatureFlagProperties>,
 }
 
 impl Serialize for BenefitFeatureFlagUpdate {
@@ -1444,14 +1444,14 @@ impl Serialize for BenefitFeatureFlagUpdate {
         if let Some(value) = &self.metadata {
             map.serialize_entry("metadata", value)?;
         }
-        if let Some(value) = &self.description {
-            map.serialize_entry("description", value)?;
+        if !self.description.is_unset() {
+            map.serialize_entry("description", &self.description)?;
         }
-        if let Some(value) = &self.visibility {
-            map.serialize_entry("visibility", value)?;
+        if !self.visibility.is_unset() {
+            map.serialize_entry("visibility", &self.visibility)?;
         }
-        if let Some(value) = &self.properties {
-            map.serialize_entry("properties", value)?;
+        if !self.properties.is_unset() {
+            map.serialize_entry("properties", &self.properties)?;
         }
         map.end()
     }
@@ -1684,10 +1684,10 @@ pub struct BenefitGitHubRepositoryUpdate {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
     /// The description of the benefit. Will be displayed on products having this benefit.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub properties: Option<BenefitGitHubRepositoryCreateProperties>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub description: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub properties: Patch<BenefitGitHubRepositoryCreateProperties>,
 }
 
 impl Serialize for BenefitGitHubRepositoryUpdate {
@@ -1698,11 +1698,11 @@ impl Serialize for BenefitGitHubRepositoryUpdate {
         if let Some(value) = &self.metadata {
             map.serialize_entry("metadata", value)?;
         }
-        if let Some(value) = &self.description {
-            map.serialize_entry("description", value)?;
+        if !self.description.is_unset() {
+            map.serialize_entry("description", &self.description)?;
         }
-        if let Some(value) = &self.properties {
-            map.serialize_entry("properties", value)?;
+        if !self.properties.is_unset() {
+            map.serialize_entry("properties", &self.properties)?;
         }
         map.end()
     }
@@ -1996,13 +1996,13 @@ pub struct BenefitLicenseKeysUpdate {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
     /// The description of the benefit. Will be displayed on products having this benefit.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub description: Patch<String>,
     /// The visibility of the benefit in the customer portal.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub visibility: Option<BenefitVisibility>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub properties: Option<BenefitLicenseKeysCreateProperties>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub visibility: Patch<BenefitVisibility>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub properties: Patch<BenefitLicenseKeysCreateProperties>,
 }
 
 impl Serialize for BenefitLicenseKeysUpdate {
@@ -2013,14 +2013,14 @@ impl Serialize for BenefitLicenseKeysUpdate {
         if let Some(value) = &self.metadata {
             map.serialize_entry("metadata", value)?;
         }
-        if let Some(value) = &self.description {
-            map.serialize_entry("description", value)?;
+        if !self.description.is_unset() {
+            map.serialize_entry("description", &self.description)?;
         }
-        if let Some(value) = &self.visibility {
-            map.serialize_entry("visibility", value)?;
+        if !self.visibility.is_unset() {
+            map.serialize_entry("visibility", &self.visibility)?;
         }
-        if let Some(value) = &self.properties {
-            map.serialize_entry("properties", value)?;
+        if !self.properties.is_unset() {
+            map.serialize_entry("properties", &self.properties)?;
         }
         map.end()
     }
@@ -2257,13 +2257,13 @@ pub struct BenefitMeterCreditUpdate {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
     /// The description of the benefit. Will be displayed on products having this benefit.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub description: Patch<String>,
     /// The visibility of the benefit in the customer portal.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub visibility: Option<BenefitVisibility>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub properties: Option<BenefitMeterCreditCreateProperties>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub visibility: Patch<BenefitVisibility>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub properties: Patch<BenefitMeterCreditCreateProperties>,
 }
 
 impl Serialize for BenefitMeterCreditUpdate {
@@ -2274,14 +2274,14 @@ impl Serialize for BenefitMeterCreditUpdate {
         if let Some(value) = &self.metadata {
             map.serialize_entry("metadata", value)?;
         }
-        if let Some(value) = &self.description {
-            map.serialize_entry("description", value)?;
+        if !self.description.is_unset() {
+            map.serialize_entry("description", &self.description)?;
         }
-        if let Some(value) = &self.visibility {
-            map.serialize_entry("visibility", value)?;
+        if !self.visibility.is_unset() {
+            map.serialize_entry("visibility", &self.visibility)?;
         }
-        if let Some(value) = &self.properties {
-            map.serialize_entry("properties", value)?;
+        if !self.properties.is_unset() {
+            map.serialize_entry("properties", &self.properties)?;
         }
         map.end()
     }
@@ -2731,10 +2731,10 @@ pub struct BenefitSlackSharedChannelUpdate {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
     /// The description of the benefit. Will be displayed on products having this benefit.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub properties: Option<BenefitSlackSharedChannelCreateProperties>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub description: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub properties: Patch<BenefitSlackSharedChannelCreateProperties>,
 }
 
 impl Serialize for BenefitSlackSharedChannelUpdate {
@@ -2745,11 +2745,11 @@ impl Serialize for BenefitSlackSharedChannelUpdate {
         if let Some(value) = &self.metadata {
             map.serialize_entry("metadata", value)?;
         }
-        if let Some(value) = &self.description {
-            map.serialize_entry("description", value)?;
+        if !self.description.is_unset() {
+            map.serialize_entry("description", &self.description)?;
         }
-        if let Some(value) = &self.properties {
-            map.serialize_entry("properties", value)?;
+        if !self.properties.is_unset() {
+            map.serialize_entry("properties", &self.properties)?;
         }
         map.end()
     }
@@ -3015,16 +3015,16 @@ impl BenefitUpdate {
         }
     }
     /// The description of the benefit. Will be displayed on products having this benefit.
-    pub fn description(&self) -> Option<&str> {
+    pub fn description(&self) -> &Patch<String> {
         match self {
-            Self::Custom(v) => v.description.as_deref(),
-            Self::Discord(v) => v.description.as_deref(),
-            Self::GithubRepository(v) => v.description.as_deref(),
-            Self::Downloadables(v) => v.description.as_deref(),
-            Self::LicenseKeys(v) => v.description.as_deref(),
-            Self::MeterCredit(v) => v.description.as_deref(),
-            Self::FeatureFlag(v) => v.description.as_deref(),
-            Self::SlackSharedChannel(v) => v.description.as_deref(),
+            Self::Custom(v) => &v.description,
+            Self::Discord(v) => &v.description,
+            Self::GithubRepository(v) => &v.description,
+            Self::Downloadables(v) => &v.description,
+            Self::LicenseKeys(v) => &v.description,
+            Self::MeterCredit(v) => &v.description,
+            Self::FeatureFlag(v) => &v.description,
+            Self::SlackSharedChannel(v) => &v.description,
         }
     }
 }

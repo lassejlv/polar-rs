@@ -253,10 +253,10 @@ pub struct FileDownload {
 /// FilePatch
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct FilePatch {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub version: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub name: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub version: Patch<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]

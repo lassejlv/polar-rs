@@ -157,11 +157,11 @@ impl std::fmt::Display for MemberSortProperty {
 /// Schema for updating a member.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct MemberUpdate {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub email: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub name: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub email: Patch<String>,
     /// The role of the member within the customer.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub role: Option<MemberRole>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub role: Patch<MemberRole>,
 }

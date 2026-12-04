@@ -636,11 +636,11 @@ pub struct OrderSubscription {
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct OrderUpdate {
     /// The name of the customer that should appear on the invoice.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub billing_name: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub billing_name: Patch<String>,
     /// The address of the customer that should appear on the invoice. Address fields used for tax calculation can only be updated on draft orders.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub billing_address: Option<AddressInput>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub billing_address: Patch<AddressInput>,
 }
 
 // Query parameters ---------------------------------------------------------------

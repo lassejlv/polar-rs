@@ -175,3 +175,76 @@ macro_rules! metadata {
             .collect()
     };
 }
+
+/// A field of an update request that can be left alone, cleared or set.
+///
+/// Update bodies like `ProductUpdate` and `CheckoutUpdate` use it for fields that can be
+/// cleared, the way the TypeScript SDK tells `undefined` from `null`:
+///
+/// ```
+/// use polar::Patch;
+/// use polar::models::CheckoutUpdate;
+///
+/// let update = CheckoutUpdate {
+///     customer_name: "Ada Lovelace".into(), // set
+///     discount_id: Patch::Null,             // clear: sends `"discount_id": null`
+///     ..Default::default()                  // everything else: left out
+/// };
+/// ```
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+pub enum Patch<T> {
+    /// Leave the field as it is: it isn't sent.
+    #[default]
+    Unset,
+    /// Clear the field: it is sent as `null`.
+    Null,
+    /// Set the field to this value.
+    Set(T),
+}
+
+impl<T> Patch<T> {
+    /// Whether the field is left out of the request.
+    pub fn is_unset(&self) -> bool {
+        matches!(self, Self::Unset)
+    }
+
+    /// The value, if one is set.
+    pub fn as_ref(&self) -> Option<&T> {
+        match self {
+            Self::Set(value) => Some(value),
+            _ => None,
+        }
+    }
+
+    /// `Some` sets the value and `None` clears it.
+    pub fn or_null(value: Option<T>) -> Self {
+        value.map_or(Self::Null, Self::Set)
+    }
+}
+
+impl<T> From<T> for Patch<T> {
+    fn from(value: T) -> Self {
+        Self::Set(value)
+    }
+}
+
+impl From<&str> for Patch<String> {
+    fn from(value: &str) -> Self {
+        Self::Set(value.to_owned())
+    }
+}
+
+impl<T: Serialize> Serialize for Patch<T> {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        match self {
+            Self::Set(value) => value.serialize(serializer),
+            Self::Unset | Self::Null => serializer.serialize_none(),
+        }
+    }
+}
+
+impl<'de, T: Deserialize<'de>> Deserialize<'de> for Patch<T> {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        Option::<T>::deserialize(deserializer).map(Self::or_null)
+    }
+}

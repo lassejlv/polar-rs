@@ -319,8 +319,8 @@ pub struct SubscriptionCancel {
     /// * `low_quality`: Customer is unhappy with the quality.
     /// * `too_complex`: Customer considers the service too complicated.
     /// * `other`: Other reason(s).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_cancellation_reason: Option<CustomerCancellationReason>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_cancellation_reason: Patch<CustomerCancellationReason>,
     /// Customer feedback and why they decided to cancel.
     ///
     /// **IMPORTANT:**
@@ -331,8 +331,8 @@ pub struct SubscriptionCancel {
     /// Only set this in case your own service is requesting the reason from the
     /// customer. Or you copy a message directly from a customer
     /// conversation, i.e support.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_cancellation_comment: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_cancellation_comment: Patch<String>,
     /// Cancel an active subscription once the current period ends.
     ///
     /// Or uncancel a subscription currently set to be revoked at period end.
@@ -524,8 +524,8 @@ pub struct SubscriptionPause {
     ///
     /// If not set, the subscription stays paused until it is resumed manually.
     /// Must be after the current period end.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub resumes_at: Option<DateTime<Utc>>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub resumes_at: Patch<DateTime<Utc>>,
 }
 
 /// SubscriptionProrationBehavior
@@ -599,8 +599,8 @@ pub struct SubscriptionRevoke {
     /// * `low_quality`: Customer is unhappy with the quality.
     /// * `too_complex`: Customer considers the service too complicated.
     /// * `other`: Other reason(s).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_cancellation_reason: Option<CustomerCancellationReason>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_cancellation_reason: Patch<CustomerCancellationReason>,
     /// Customer feedback and why they decided to cancel.
     ///
     /// **IMPORTANT:**
@@ -611,8 +611,8 @@ pub struct SubscriptionRevoke {
     /// Only set this in case your own service is requesting the reason from the
     /// customer. Or you copy a message directly from a customer
     /// conversation, i.e support.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_cancellation_comment: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_cancellation_comment: Patch<String>,
 }
 
 impl Serialize for SubscriptionRevoke {
@@ -620,11 +620,17 @@ impl Serialize for SubscriptionRevoke {
         use serde::ser::SerializeMap;
         let mut map = serializer.serialize_map(None)?;
         map.serialize_entry("revoke", &true)?;
-        if let Some(value) = &self.customer_cancellation_reason {
-            map.serialize_entry("customer_cancellation_reason", value)?;
+        if !self.customer_cancellation_reason.is_unset() {
+            map.serialize_entry(
+                "customer_cancellation_reason",
+                &self.customer_cancellation_reason,
+            )?;
         }
-        if let Some(value) = &self.customer_cancellation_comment {
-            map.serialize_entry("customer_cancellation_comment", value)?;
+        if !self.customer_cancellation_comment.is_unset() {
+            map.serialize_entry(
+                "customer_cancellation_comment",
+                &self.customer_cancellation_comment,
+            )?;
         }
         map.end()
     }
@@ -900,17 +906,17 @@ pub struct SubscriptionUpdateBase {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
     /// Update subscription to another product.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub product_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub product_id: Patch<String>,
     /// Determine how to handle the proration billing. If not provided, will use the default organization setting.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub proration_behavior: Option<SubscriptionProrationBehavior>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub proration_behavior: Patch<SubscriptionProrationBehavior>,
     /// Update the subscription to apply a new discount. If set to `null`, the discount will be removed. The change will be applied on the next billing cycle.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub discount_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub discount_id: Patch<String>,
     /// Set or extend the trial period of the subscription. If set to `now`, the trial will end immediately and the first billing cycle will be charged synchronously. The subscription remains trialing if the payment fails.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub trial_end: Option<TrialEnd>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub trial_end: Patch<TrialEnd>,
 }
 
 /// SubscriptionUpdateBillingPeriod
@@ -937,8 +943,8 @@ pub struct SubscriptionUpdateSeats {
     /// Update the number of seats for this subscription.
     pub seats: i64,
     /// Determine how to handle the proration billing. If not provided, will use the default organization setting.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub proration_behavior: Option<SubscriptionProrationBehavior>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub proration_behavior: Patch<SubscriptionProrationBehavior>,
 }
 
 /// SubscriptionUpdateUnits
@@ -947,8 +953,8 @@ pub struct SubscriptionUpdateUnits {
     /// Update the number of units for this subscription.
     pub units: i64,
     /// Determine how to handle the proration billing. If not provided, will use the default organization setting.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub proration_behavior: Option<SubscriptionProrationBehavior>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub proration_behavior: Patch<SubscriptionProrationBehavior>,
 }
 
 #[derive(Debug, Clone, PartialEq)]

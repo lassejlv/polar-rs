@@ -1,4 +1,26 @@
-//! Verify and parse the webhooks Polar sends.
+//! Verify, parse and handle the webhooks Polar sends.
+//!
+//! [`Webhooks`] is the quickest way in, like the `Webhooks` helper of Polar's JS
+//! framework adapters: give it your secret and a handler per event type.
+//!
+//! ```no_run
+//! use polar::webhooks::Webhooks;
+//!
+//! let webhooks = Webhooks::new(std::env::var("POLAR_WEBHOOK_SECRET").unwrap())
+//!     .on_order_paid(|event| async move {
+//!         println!("order {} paid", event.data.id);
+//!     })
+//!     .on_subscription_canceled(|event| async move {
+//!         println!("subscription {} canceled", event.data.id);
+//!     });
+//! # let _ = webhooks;
+//! ```
+//!
+//! With the `axum` feature, a [`Webhooks`] is an axum handler:
+//! `Router::new().route("/polar/webhooks", post(webhooks))`. In any other framework, pass
+//! the raw body and headers to [`Webhooks::handle`].
+//!
+//! To verify and parse a webhook yourself, use [`validate_event`]:
 //!
 //! ```no_run
 //! use polar::models::WebhookPayload;
@@ -11,14 +33,18 @@
 //!             200
 //!         }
 //!         Ok(_) => 200,
-//!         Err(WebhookError::Verification(_)) => 403,
-//!         Err(_) => 400,
+//!         Err(error) => error.status(),
 //!     }
 //! }
 //! ```
 //!
 //! Pass the raw body: the signature is checked against the exact bytes Polar sent, before
 //! the body is parsed.
+
+mod events;
+mod handler;
+
+pub use handler::{BoxError, HandlerResult, Webhooks};
 
 use std::collections::{BTreeMap, HashMap};
 
@@ -52,6 +78,21 @@ pub enum WebhookError {
     /// The body is not a valid payload for its event type. (`PolarWebhookError`)
     #[error("invalid webhook payload: {0}")]
     InvalidPayload(#[from] serde_json::Error),
+    /// One of your [`Webhooks`] handlers failed. Polar retries the delivery.
+    #[error("webhook handler failed: {0}")]
+    Handler(BoxError),
+}
+
+impl WebhookError {
+    /// The HTTP status to answer Polar with: 403 for a bad signature, 400 for a bad
+    /// payload and 500 when a handler failed, so Polar retries it.
+    pub fn status(&self) -> u16 {
+        match self {
+            Self::Verification(_) => 403,
+            Self::UnknownType(_) | Self::InvalidPayload(_) => 400,
+            Self::Handler(_) => 500,
+        }
+    }
 }
 
 /// Checks that a webhook was sent by Polar and parses it into a typed event.

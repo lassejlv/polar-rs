@@ -707,46 +707,46 @@ impl std::fmt::Display for OrganizationSubscriptionSettingsProrationBehavior {
 /// OrganizationUpdate
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct OrganizationUpdate {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub avatar_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub name: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub avatar_url: Patch<String>,
     /// Public support email.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub email: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub email: Patch<String>,
     /// Official website of the organization.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub website: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub website: Patch<String>,
     /// Links to social profiles.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub socials: Option<Vec<OrganizationSocialLink>>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub socials: Patch<Vec<OrganizationSocialLink>>,
     /// Additional, private, business details Polar needs about active organizations for compliance (KYC).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub details: Option<OrganizationDetails>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub details: Patch<OrganizationDetails>,
     /// Two-letter country code (ISO 3166-1 alpha-2).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub country: Option<CountryAlpha2Input>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub feature_settings: Option<OrganizationFeatureSettingsUpdate>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub subscription_settings: Option<OrganizationSubscriptionSettings>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_email_settings: Option<OrganizationCustomerEmailSettings>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_portal_settings: Option<OrganizationCustomerPortalSettings>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub dispute_settings: Option<OrganizationDisputeSettingsUpdate>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub country: Patch<CountryAlpha2Input>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub feature_settings: Patch<OrganizationFeatureSettingsUpdate>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub subscription_settings: Patch<OrganizationSubscriptionSettings>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_email_settings: Patch<OrganizationCustomerEmailSettings>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_portal_settings: Patch<OrganizationCustomerPortalSettings>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub dispute_settings: Patch<OrganizationDisputeSettingsUpdate>,
     /// Default presentment currency for the organization
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub default_presentment_currency: Option<PresentmentCurrency>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub default_presentment_currency: Patch<PresentmentCurrency>,
     /// Default tax behavior applied on products.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub default_tax_behavior: Option<TaxBehaviorOption>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub default_tax_behavior: Patch<TaxBehaviorOption>,
     /// Whether members must access this organization through its SSO connection. Turning this on requires an active SSO session for this organization and at least one enabled SSO connection.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub sso_enforced: Option<bool>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub embed_hosts: Option<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub sso_enforced: Patch<bool>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub embed_hosts: Patch<Vec<String>>,
 }
 
 // Query parameters ---------------------------------------------------------------

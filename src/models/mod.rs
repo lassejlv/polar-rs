@@ -77,7 +77,7 @@ pub use subscriptions::*;
 pub use webhooks::*;
 
 pub use crate::pagination::{CursorListResource, CursorPagination, ListResource, Pagination};
-pub use crate::types::{Metadata, MetadataQuery, MetadataValue, OneOrMany};
+pub use crate::types::{Metadata, MetadataQuery, MetadataValue, OneOrMany, Patch};
 
 mod prelude {
     pub(super) use super::*;

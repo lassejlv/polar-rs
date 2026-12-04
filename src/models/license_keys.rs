@@ -279,16 +279,16 @@ impl std::fmt::Display for LicenseKeyStatus {
 /// LicenseKeyUpdate
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct LicenseKeyUpdate {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub status: Option<LicenseKeyStatus>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub status: Patch<LicenseKeyStatus>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub usage: Option<i64>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub limit_activations: Option<i64>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub limit_usage: Option<i64>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub expires_at: Option<DateTime<Utc>>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub limit_activations: Patch<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub limit_usage: Patch<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub expires_at: Patch<DateTime<Utc>>,
 }
 
 /// LicenseKeyValidate

@@ -345,14 +345,14 @@ pub struct OAuth2ClientConfigurationUpdate {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scope: Option<String>,
     pub client_name: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub client_uri: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub logo_uri: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub tos_uri: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub policy_uri: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub client_uri: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub logo_uri: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub tos_uri: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub policy_uri: Patch<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub default_sub_type: Option<SubType>,
     pub client_id: String,

@@ -795,8 +795,8 @@ def compute_defaults(reg):
         head, arg = generic_args(t)
         if head in ("Option", "Vec", "BTreeMap") or t in BUILTIN_DEFAULT:
             return True
-        if head == "Box":
-            return ok(arg)
+        if head in ("Box", "Patch"):
+            return True if head == "Patch" else ok(arg)
         if head in ("ListResource", "CursorListResource", "OneOrMany") or t == "MetadataValue":
             return False
         d = reg.types.get(t)
@@ -823,6 +823,8 @@ def field_type(f):
     t = f["type"]
     if f.get("boxed"):
         t = f"Box<{t}>"
+    if f.get("patch"):
+        return f"Patch<{t}>"
     if not f["required"] or f["nullable"]:
         t = f"Option<{t}>"
     return t
@@ -862,6 +864,29 @@ def type_usage(reg, ops):
     for name, d in reg.types.items():
         d["in_request"] = name in req
         d["in_response"] = name in resp
+
+
+def mark_patch_bodies(reg, ops):
+    """Fields of update bodies that can be cleared become `Patch<T>`: unset, null or set."""
+
+    def structs(t):
+        d = reg.types.get(t)
+        if not d:
+            return []
+        if d["kind"] == "struct":
+            return [d]
+        if d["kind"] == "union":
+            return [s for v in d["variants"] for s in structs(v["type"])]
+        if d["kind"] == "alias":
+            return structs(d["target"])
+        return []
+
+    for o in ops:
+        if o["method"] in ("PATCH", "PUT") and o["body"]:
+            for d in structs(o["body"]["type"]):
+                for f in d["fields"]:
+                    if not f["required"] and f["nullable"] and not f.get("flatten"):
+                        f["patch"] = True
 
 
 def merge_ambiguous_unions(reg):
@@ -942,7 +967,9 @@ def serde_field_attrs(f, *, query=False):
     attrs = []
     if bare(f["ident"]) != f["json"]:
         attrs.append(f"rename = {json.dumps(f['json'])}")
-    if not f["required"]:
+    if f.get("patch"):
+        attrs.append('default, skip_serializing_if = "Patch::is_unset"')
+    elif not f["required"]:
         attrs.append("skip_serializing_if = \"Option::is_none\"" if query else
                      "default, skip_serializing_if = \"Option::is_none\"")
     elif f["nullable"] and not query:
@@ -977,6 +1004,9 @@ def emit_struct(d):
             if f.get("flatten"):
                 out.append(f"        for (key, value) in &self.{f['ident']} {{\n")
                 out.append("            map.serialize_entry(key, value)?;\n        }\n")
+            elif f.get("patch"):
+                out.append(f"        if !self.{f['ident']}.is_unset() {{\n")
+                out.append(f"            map.serialize_entry({json.dumps(f['json'])}, &self.{f['ident']})?;\n        }}\n")
             elif not f["required"]:
                 out.append(f"        if let Some(value) = &self.{f['ident']} {{\n")
                 out.append(f"            map.serialize_entry({json.dumps(f['json'])}, value)?;\n        }}\n")
@@ -1226,7 +1256,7 @@ def write_models(reg, ops, groups):
     for m in mods:
         lines.append(f"pub use {m}::*;\n")
     lines.append("\npub use crate::pagination::{CursorListResource, CursorPagination, ListResource, Pagination};\n")
-    lines.append("pub use crate::types::{Metadata, MetadataQuery, MetadataValue, OneOrMany};\n\n")
+    lines.append("pub use crate::types::{Metadata, MetadataQuery, MetadataValue, OneOrMany, Patch};\n\n")
     lines.append("mod prelude {\n")
     lines.append("    pub(super) use super::*;\n")
     lines.append("    pub(super) use crate::serde_helpers as de;\n")
@@ -1353,6 +1383,36 @@ def write_resources(ops):
     return sorted(top)
 
 
+def write_webhook_handlers(reg):
+    """`Webhooks::on_order_paid` and friends, one per webhook event type."""
+    lines = [HEADER, "//! One `on_<event>` method per webhook event type, like `onOrderPaid` in Polar's JS adapters.\n\n"]
+    lines.append("#![allow(rustdoc::bare_urls, rustdoc::broken_intra_doc_links, rustdoc::invalid_html_tags)]\n")
+    lines.append("#![allow(clippy::doc_lazy_continuation, clippy::doc_overindented_list_items)]\n\n")
+    lines.append("use std::future::Future;\n\n")
+    lines.append("use super::{HandlerResult, Webhooks};\nuse crate::models::*;\n\n")
+    lines.append("impl Webhooks {\n")
+    for event, schema in WEBHOOK_PAYLOADS.items():
+        payload = reg.named(schema)
+        variant = pascal(event)
+        method = "on_" + snake(event.replace(".", "_"))
+        description = SPEC["webhooks"][event]["post"].get("description") or ""
+        description = "\n".join(
+            line for line in description.splitlines() if not line.startswith("**Discord & Slack support:**")
+        ).strip()
+        lines.append(doc(f"`{event}`: {description}" if description else f"`{event}`", "    "))
+        lines.append(f"    pub fn {method}<F, Fut>(self, handler: F) -> Self\n")
+        lines.append("    where\n")
+        lines.append(f"        F: Fn({payload}) -> Fut + Send + Sync + 'static,\n")
+        lines.append("        Fut: Future + Send + 'static,\n        Fut::Output: HandlerResult,\n    {\n")
+        lines.append(f"        fn extract(payload: WebhookPayload) -> Option<{payload}> {{\n")
+        lines.append(f"            match payload {{\n                WebhookPayload::{variant}(event) => Some(event),\n")
+        lines.append("                _ => None,\n            }\n        }\n")
+        lines.append(f"        self.on({json.dumps(event)}, extract, handler)\n    }}\n\n")
+    lines[-1] = lines[-1].rstrip("\n") + "\n"
+    lines.append("}\n")
+    (ROOT / "src" / "webhooks" / "events.rs").write_text("".join(lines))
+
+
 def main():
     reg = Registry()
     ops = build_operations(reg)
@@ -1360,6 +1420,7 @@ def main():
         reg.named(schema)
     type_usage(reg, ops)
     merge_ambiguous_unions(reg)
+    mark_patch_bodies(reg, ops)
     mark_boxes(reg)
     compute_defaults(reg)
 
@@ -1384,12 +1445,16 @@ def main():
 
     write_models(reg, ops, groups)
     top = write_resources(ops)
+    write_webhook_handlers(reg)
     kinds = collections.Counter(d["kind"] for d in reg.types.values())
     print(f"{len(ops)} operations, {dict(kinds)}")
     print("top-level resources:", ", ".join(top))
-    client = (ROOT / "src" / "client.rs").read_text()
-    if f'pub const API_VERSION: &str = "{API_VERSION}";' not in client:
-        print(f"warning: set API_VERSION in src/client.rs to {API_VERSION}")
+    client_path = ROOT / "src" / "client.rs"
+    client = client_path.read_text()
+    updated = re.sub(r'pub const API_VERSION: &str = "[^"]*";', f'pub const API_VERSION: &str = "{API_VERSION}";', client)
+    if updated != client:
+        client_path.write_text(updated)
+        print(f"API_VERSION set to {API_VERSION} in src/client.rs")
     missing = [g for g in top if f"pub {g}:" not in client]
     if missing:
         print("warning: add these resources to Polar in src/client.rs:", ", ".join(missing))

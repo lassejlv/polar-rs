@@ -1097,36 +1097,36 @@ pub struct CheckoutUpdate {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub custom_field_data: Option<Metadata>,
     /// ID of the product to checkout. Must be present in the checkout's product list.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub product_id: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub amount: Option<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub product_id: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub amount: Patch<i64>,
     /// Number of seats for seat-based pricing.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub seats: Option<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub seats: Patch<i64>,
     /// Number of units for unit-based pricing.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub units: Option<i64>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub is_business_customer: Option<bool>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_email: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_billing_name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_billing_address: Option<AddressInput>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_tax_id: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub locale: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub units: Patch<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub is_business_customer: Patch<bool>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_name: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_email: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_billing_name: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_billing_address: Patch<AddressInput>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_tax_id: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub locale: Patch<String>,
     /// The interval unit for the trial period.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub trial_interval: Option<TrialInterval>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub trial_interval: Patch<TrialInterval>,
     /// The number of interval units for the trial period.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub trial_interval_count: Option<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub trial_interval_count: Patch<i64>,
     /// Key-value object allowing you to store additional information.
     ///
     /// The key must be a string with a maximum length of **40 characters**.
@@ -1140,22 +1140,22 @@ pub struct CheckoutUpdate {
     /// You can store up to **50 key-value pairs**.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub currency: Option<PresentmentCurrency>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub currency: Patch<PresentmentCurrency>,
     /// ID of the discount to apply to the checkout.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub discount_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub discount_id: Patch<String>,
     /// Whether to allow the customer to apply discount codes. If you apply a discount through `discount_id`, it'll still be applied, but the customer won't be able to change it.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub allow_discount_codes: Option<bool>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub allow_discount_codes: Patch<bool>,
     /// Whether to require the customer to fill their full billing address, instead of just the country. Customers in the US will always be required to fill their full address, regardless of this setting. If you preset the billing address, this setting will be automatically set to `true`.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub require_billing_address: Option<bool>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub require_billing_address: Patch<bool>,
     /// Whether to enable the trial period for the checkout session. If `false`, the trial period will be disabled, even if the selected product has a trial configured.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub allow_trial: Option<bool>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_ip_address: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub allow_trial: Patch<bool>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_ip_address: Patch<String>,
     /// Key-value object allowing you to store additional information that'll be copied to the created customer.
     ///
     /// The key must be a string with a maximum length of **40 characters**.
@@ -1167,20 +1167,20 @@ pub struct CheckoutUpdate {
     /// * A boolean
     ///
     /// You can store up to **50 key-value pairs**.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_metadata: Option<Metadata>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_metadata: Patch<Metadata>,
     /// URL where the customer will be redirected after a successful payment.You can add the `checkout_id={CHECKOUT_ID}` query parameter to retrieve the checkout session id.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub success_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub success_url: Patch<String>,
     /// When set, a back button will be shown in the checkout to return to this URL.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub return_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub return_url: Patch<String>,
     /// If you plan to embed the checkout session, set this to the Origin of the embedding page. It'll allow the Polar iframe to communicate with the parent page.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub embed_origin: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub embed_origin: Patch<String>,
     /// ID of the product price to checkout. Must correspond to a price present in the checkout's product list.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub product_price_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub product_price_id: Patch<String>,
 }
 
 /// Update an existing checkout session using the client secret.
@@ -1190,42 +1190,42 @@ pub struct CheckoutUpdatePublic {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub custom_field_data: Option<Metadata>,
     /// ID of the product to checkout. Must be present in the checkout's product list.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub product_id: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub amount: Option<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub product_id: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub amount: Patch<i64>,
     /// Number of seats for seat-based pricing.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub seats: Option<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub seats: Patch<i64>,
     /// Number of units for unit-based pricing.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub units: Option<i64>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub is_business_customer: Option<bool>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_email: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_billing_name: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_billing_address: Option<AddressInput>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub customer_tax_id: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub locale: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub units: Patch<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub is_business_customer: Patch<bool>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_name: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_email: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_billing_name: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_billing_address: Patch<AddressInput>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub customer_tax_id: Patch<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub locale: Patch<String>,
     /// Payment method type selected by the customer in the checkout form, e.g. `card`, `apple_pay` or `upi`.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub payment_method_type: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub payment_method_type: Patch<String>,
     /// Discount code to apply to the checkout.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub discount_code: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub discount_code: Patch<String>,
     /// Disable the trial period for the checkout session. It's mainly useful when the trial is blocked because the customer already redeemed one.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub allow_trial: Option<bool>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub allow_trial: Patch<bool>,
     /// ID of the product price to checkout. Must correspond to a price present in the checkout's product list.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub product_price_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub product_price_id: Patch<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]

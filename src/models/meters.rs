@@ -410,26 +410,26 @@ pub struct MeterUpdate {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
     /// The name of the meter. Will be shown on customer's invoices and usage.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub name: Patch<String>,
     /// The unit of the meter.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub unit: Option<MeterUnit>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub unit: Patch<MeterUnit>,
     /// The label for the custom unit. Required when unit is 'custom'.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub custom_label: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub custom_label: Patch<String>,
     /// The multiplier to convert from base unit to display scale. Required when unit is 'custom'.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub custom_multiplier: Option<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub custom_multiplier: Patch<i64>,
     /// The filter to apply on events that'll be used to calculate the meter.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub filter: Option<Filter>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub filter: Patch<Filter>,
     /// The aggregation to apply on the filtered events to calculate the meter.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub aggregation: Option<Aggregation>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub aggregation: Patch<Aggregation>,
     /// Whether the meter is archived. Archived meters are no longer used for billing.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub is_archived: Option<bool>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub is_archived: Patch<bool>,
 }
 
 /// PropertyAggregation

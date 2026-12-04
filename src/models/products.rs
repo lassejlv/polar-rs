@@ -1911,36 +1911,36 @@ pub struct ProductUpdate {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<Metadata>,
     /// The interval unit for the trial period.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub trial_interval: Option<TrialInterval>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub trial_interval: Patch<TrialInterval>,
     /// The number of interval units for the trial period.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub trial_interval_count: Option<i64>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub trial_interval_count: Patch<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub name: Patch<String>,
     /// The description of the product.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub description: Option<String>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub description: Patch<String>,
     /// Whether the product is archived. If `true`, the product won't be available for purchase anymore. Existing customers will still have access to their benefits, and subscriptions will continue normally.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub is_archived: Option<bool>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub is_archived: Patch<bool>,
     /// The visibility of the product.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub visibility: Option<ProductVisibility>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub visibility: Patch<ProductVisibility>,
     /// List of available prices for this product. If you want to keep existing prices, include them in the list as an `ExistingProductPrice` object.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub prices: Option<Vec<ProductPriceUpdate>>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub prices: Patch<Vec<ProductPriceUpdate>>,
     /// List of file IDs. Each one must be on the same organization as the product, of type `product_media` and correctly uploaded.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub medias: Option<Vec<String>>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub attached_custom_fields: Option<Vec<AttachedCustomFieldCreate>>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub medias: Patch<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub attached_custom_fields: Patch<Vec<AttachedCustomFieldCreate>>,
     /// The recurring interval of the product. If `None`, the product is a one-time purchase. **Can only be set on legacy recurring products. Once set, it can't be changed.**
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub recurring_interval: Option<RecurringInterval>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub recurring_interval: Patch<RecurringInterval>,
     /// Number of interval units of the subscription. If this is set to 1 the charge will happen every interval (e.g. every month), if set to 2 it will be every other month, and so on. Once set, it can't be changed.**
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub recurring_interval_count: Option<i64>,
+    #[serde(default, skip_serializing_if = "Patch::is_unset")]
+    pub recurring_interval_count: Patch<i64>,
 }
 
 /// Visibility
