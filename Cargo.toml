@@ -1,0 +1,33 @@
+[package]
+name = "polar"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Rust SDK for the Polar API, with the same shape as the official TypeScript SDK"
+repository = "https://github.com/lassejlv/polar-rs"
+publish = false
+readme = "README.md"
+keywords = ["polar", "payments", "billing", "sdk", "api"]
+categories = ["api-bindings", "web-programming::http-client"]
+exclude = ["codegen/openapi.json", "tests/fixtures/"]
+
+[dependencies]
+base64 = "0.23"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+futures-core = "0.3"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+hmac = "0.13"
+http = "1"
+percent-encoding = "2"
+reqwest = { version = "0.13", default-features = false, features = ["default-tls", "http2", "charset", "system-proxy"] }
+serde = { version = "1.0.181", features = ["derive"] }
+serde_json = "1"
+serde_urlencoded = "0.7"
+sha2 = "0.11"
+thiserror = "2"
+tokio = { version = "1", features = ["sync", "time", "rt", "macros"] }
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+wiremock = "0.6"
